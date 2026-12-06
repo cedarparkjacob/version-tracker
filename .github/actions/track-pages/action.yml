@@ -1,0 +1,26 @@
+name: Track independent page versions
+description: Generate a patch-style version manifest for independently registered site routes.
+inputs:
+  config:
+    description: Registry JSON path in the calling repository.
+    required: false
+    default: .version-tracker.json
+  output:
+    description: Output manifest path, relative to the calling repository.
+    required: false
+    default: public/version-tracker/versions.json
+outputs:
+  manifest:
+    description: Generated manifest path.
+    value: ${{ steps.generate.outputs.manifest }}
+runs:
+  using: composite
+  steps:
+    - name: Generate page versions
+      id: generate
+      shell: bash
+      env:
+        CONFIG_PATH: ${{ inputs.config }}
+        OUTPUT_PATH: ${{ inputs.output }}
+        TRACKER_SCRIPT: ${{ github.action_path }}/track_pages.py
+      run: python3 "$TRACKER_SCRIPT"
