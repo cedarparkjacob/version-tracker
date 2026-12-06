@@ -1,0 +1,14 @@
+# Copy the steps into an existing deployment workflow.
+# Checkout must fetch full history so page counters can be calculated accurately.
+steps:
+  - uses: actions/checkout@v4
+    with:
+      fetch-depth: 0
+
+  - name: Generate page versions
+    uses: cedarparkjacob/version-tracker/.github/actions/track-pages@main
+    with:
+      config: .version-tracker.json
+      output: public/version-tracker/versions.json
+
+# Ensure the output directory above is included in your site's published files.
